@@ -1,0 +1,21 @@
+// Public API. diagram-data is pure data; feynman returns CeTZ draw elements.
+#import "src/styles.typ": styles, register-style
+#import "src/model.typ": normalize
+#import "src/layout.typ": layout
+#import "src/paths.typ": prepare
+#import "src/render.typ": draw-diagram, render
+#let diagram-data(..connections, vertices: (), edges: (), incoming: (), outgoing: (), registry: styles) = {
+  assert(connections.named() == (:), message: "unknown feynman option")
+  assert(edges.len() == 0 or connections.pos().len() == 0, message: "use edges or positional connections, not both")
+  let input = if edges.len() > 0 {edges} else {connections.pos()}
+  if vertices.len() == 0 {
+    let ids = input.map(e => if type(e) == array {e.slice(0, 2)} else {(e.from, e.to)}).flatten().dedup()
+    assert(not incoming.any(id => outgoing.contains(id)), message: "external roles overlap")
+    assert((incoming+outgoing).all(id => ids.contains(id)), message: "unknown external vertex")
+    vertices = ids.map(id => (id: id, role: if incoming.contains(id) {"incoming"} else if outgoing.contains(id) {"outgoing"} else {"interaction"}))
+  } else {
+    assert(incoming.len() == 0 and outgoing.len() == 0, message: "set roles on explicit vertices")
+  }
+  prepare(layout(normalize(vertices, input, registry: registry)))
+}
+#let feynman(..args) = draw-diagram(diagram-data(..args))

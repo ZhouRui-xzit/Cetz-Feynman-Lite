@@ -1,0 +1,56 @@
+{
+  // 27 寸 4K：以 Windows 150% 显示缩放为起点；字号可按坐姿微调。
+  "window.zoomLevel": 0.5,
+  "editor.fontFamily": "'JetBrainsMono NF', 'JetBrainsMono Nerd Font', Consolas, monospace",
+  "editor.fontSize": 18,
+  "editor.lineHeight": 29,
+  "editor.fontWeight": "400",
+  "editor.fontLigatures": false,
+  "editor.letterSpacing": 0,
+  "editor.mouseWheelZoom": true,
+  "editor.minimap.enabled": false,
+  "editor.padding.top": 12,
+  "editor.padding.bottom": 12,
+  "editor.renderWhitespace": "selection",
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": true,
+  "editor.stickyScroll.enabled": true,
+  "workbench.editor.enablePreview": false,
+
+  // 使用已安装的 Tinymist；保存时格式化，输入时刷新预览。
+  "files.associations": {
+    "*.typ": "typst"
+  },
+  "[typst]": {
+    "editor.defaultFormatter": "myriad-dreamin.tinymist",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
+    "editor.detectIndentation": false,
+    "editor.wordWrap": "on",
+    "editor.semanticHighlighting.enabled": true
+  },
+  "tinymist.formatterMode": "typstyle",
+  "tinymist.previewFeature": "enable",
+  "tinymist.preview.refresh": "onType",
+  "tinymist.preview.scrollSync": "onSelectionChangeByMouse",
+  "tinymist.preview.cursorIndicator": true,
+  "tinymist.preview.invertColors": "never",
+  // 正式 PDF 由 scripts/check.ps1 输出到 output，避免保存库模块时生成空 PDF。
+  "tinymist.exportPdf": "never",
+
+  // 内置终端：沿用已配置的默认 shell，从项目根目录启动。
+  "terminal.integrated.cwd": "${workspaceFolder}",
+  "terminal.integrated.fontFamily": "'JetBrainsMono NF', 'JetBrainsMono Nerd Font', monospace",
+  "terminal.integrated.fontSize": 17,
+  "terminal.integrated.lineHeight": 1.2,
+  "terminal.integrated.fontWeight": "400",
+  "terminal.integrated.fontWeightBold": "700",
+  "terminal.integrated.letterSpacing": 0,
+  "terminal.integrated.cursorStyle": "line",
+  "terminal.integrated.cursorBlinking": true,
+  "terminal.integrated.scrollback": 10000,
+  "terminal.integrated.copyOnSelection": false,
+  "terminal.integrated.rightClickBehavior": "copyPaste",
+  "terminal.integrated.gpuAcceleration": "auto"
+}
