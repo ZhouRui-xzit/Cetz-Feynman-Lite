@@ -9,7 +9,16 @@
   let back = add(tip, mul(direction, -0.13))
   line(add(back, mul(normal, 0.06)), tip, add(back, mul(normal, -0.06)), stroke: stroke)
 }
-#let draw-diagram(result, crossing-gap: 0) = {
+/// Draw an existing diagram-data result as CeTZ drawing elements.
+/// -> array
+#let draw-diagram(
+  /// The dictionary returned by diagram-data.
+  /// -> dictionary
+  result,
+  /// Crossing gap half-length in canvas units; zero disables gaps.
+  /// -> int | float
+  crossing-gap: 0,
+) = {
   import cetz.draw: *
   let sampled = (:)
   for route in result.routes { sampled.insert(route.id, stroke-points(route)) }
@@ -46,4 +55,16 @@
     }
   }
 }
-#let render(result, unit: 9mm, crossing-gap: 0) = cetz.canvas(length: unit, draw-diagram(result, crossing-gap: crossing-gap))
+/// Render existing diagram data in a standalone CeTZ canvas.
+/// -> content
+#let render(
+  /// The dictionary returned by diagram-data.
+  /// -> dictionary
+  result,
+  /// The physical length of one canvas unit.
+  /// -> length
+  unit: 9mm,
+  /// Crossing gap half-length in canvas units; zero disables gaps.
+  /// -> int | float
+  crossing-gap: 0,
+) = cetz.canvas(length: unit, draw-diagram(result, crossing-gap: crossing-gap))

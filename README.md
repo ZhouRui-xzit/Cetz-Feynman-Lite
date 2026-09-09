@@ -56,6 +56,11 @@ typst compile examples/bhabha.typ output/bhabha.pdf --root .
 | [qed.typ](examples/qed.typ) | 带动量的电子–μ 子散射、康普顿 s 道 |
 | [compton-u.typ](examples/compton-u.typ) | 康普顿 u 道，入射/出射和动量说明 |
 | [bhabha.typ](examples/bhabha.typ) | Bhabha s/t 道及正电子箭头 |
+| [gluons.typ](examples/gluons.typ) | 三/四胶子顶点、胶子交换，以及胶子/鬼场/夸克圈自能示例 |
+| [qcd-processes.typ](examples/qcd-processes.typ) | qQ、qg、gg 散射，树级、一圈 box 与两圈 planar double box |
+| [ew-decays.typ](examples/ew-decays.typ) | W、Z、顶夸克、μ 子衰变，以及 WZ/WW 一圈箱图 |
+| [penguin.typ](examples/penguin.typ) | CeTZ 风格 b → sγ 电磁企鹅图，带动量标注 |
+| [penguin-auto.typ](examples/penguin-auto.typ) | 同一企鹅图的纯自动布局，无坐标、控制点或布局约束 |
 | [qed-loops.typ](examples/qed-loops.typ) | 10 个 QED 自动布局案例，覆盖树级至两圈 |
 | [qed-layout.typ](examples/qed-layout.typ) | 同一批 QED 图的默认/约束布局对照 |
 | [photon-crossings.typ](examples/photon-crossings.typ) | 光子交叉缺口、彩色与透明背景 |
@@ -64,6 +69,7 @@ typst compile examples/bhabha.typ output/bhabha.pdf --root .
 
 ## 文档
 
+- [图文入门源码](docs/quickstart.typ)：CeTZ 风格代码与效果并排，包含无坐标顶点定制和完整康普顿案例。编译：`typst compile docs/quickstart.typ output/docs-quickstart.pdf --root .`。
 - [API 参考](docs/api.md)：边、顶点、预设、动量、单位及边界。
 - [布局约束](docs/layout.md)：主线、外腿顺序、跨接层次及固定坐标冲突。
 - [QED 验收报告](docs/qed-tests.md)：测试范围、物理结构断言及视觉限制。
@@ -76,7 +82,7 @@ typst compile examples/bhabha.typ output/bhabha.pdf --root .
 lib.typ                  正式公开入口
 src/                     模型、布局约束、几何、交叉处理与渲染
 examples/                可直接编译的 CeTZ 示例
-  data/                  示例与测试共享的 QED 案例
+  data/                  示例与测试共享的 QED/QCD 案例
 tests/                   数据、几何、布局及物理结构回归断言
 scripts/check.ps1        完整验收与预览生成
 docs/                    API、布局、验收与开发历史

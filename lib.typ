@@ -4,7 +4,32 @@
 #import "src/layout.typ": layout as layout-graph
 #import "src/paths.typ": prepare
 #import "src/render.typ": draw-diagram, render
-#let diagram-data(..connections, vertices: (), edges: (), incoming: (), outgoing: (), registry: styles, layout: (:)) = {
+/// Normalize, lay out and sample a diagram. Return vertices, edges, positions and routes without drawing.
+/// With explicit vertices, specify external roles on each vertex.
+/// -> dictionary
+#let diagram-data(
+  /// Edge tuples or dictionaries. Cannot be combined with non-empty edges.
+  /// -> array | dictionary
+  ..connections,
+  /// Vertex dictionaries. If omitted, infer vertices from edge endpoints.
+  /// -> array
+  vertices: (),
+  /// An array of edges; tuples and dictionaries may be mixed.
+  /// -> array
+  edges: (),
+  /// Incoming external IDs when vertices are inferred.
+  /// -> array
+  incoming: (),
+  /// Outgoing external IDs when vertices are inferred. Must not overlap incoming.
+  /// -> array
+  outgoing: (),
+  /// A mapping from particle names to propagator styles.
+  /// -> dictionary
+  registry: styles,
+  /// Optional main lines, external ordering and spacing. See the layout fields.
+  /// -> dictionary
+  layout: (:),
+) = {
   assert(connections.named() == (:), message: "unknown feynman option")
   assert(edges.len() == 0 or connections.pos().len() == 0, message: "use edges or positional connections, not both")
   let input = if edges.len() > 0 {edges} else {connections.pos()}
@@ -18,4 +43,13 @@
   }
   prepare(layout-graph(normalize(vertices, input, registry: registry), options: layout))
 }
-#let feynman(..args, crossing-gap: 0) = draw-diagram(diagram-data(..args), crossing-gap: crossing-gap)
+/// Call inside cetz.canvas to return CeTZ drawing elements.
+/// -> array
+#let feynman(
+  /// Accepts all diagram-data arguments, including edges, vertices, registry and layout.
+  /// -> any
+  ..args,
+  /// Crossing gap half-length in canvas units. Zero disables gaps; only arrowless wave/wave crossings are handled.
+  /// -> int | float
+  crossing-gap: 0,
+) = draw-diagram(diagram-data(..args), crossing-gap: crossing-gap)

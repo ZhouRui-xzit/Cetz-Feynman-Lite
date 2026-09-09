@@ -70,9 +70,9 @@ loop 参数只允许用于自环。自动平行边分配以边 ID 排序；同�
 // 单边 particle: "heavy", style: (paint: red) 保留双线和反向箭头，仅改颜色
 ```
 
-样式字段为 `line`、`arrow`、`paint`、`thickness`、`amplitude`、`wavelength`。全局基础默认值为黑色、0.9pt 线宽、0.085 振幅和 0.42 波长；预设覆盖基础默认值，单边 style 再覆盖预设。
+样式字段为 `line`、`arrow`、`paint`、`thickness`、`amplitude`、`wavelength`、`gluon-aspect`。全局基础默认值为黑色、0.9pt 线宽、0.085 振幅和 0.42 波长；预设覆盖基础默认值，单边 style 再覆盖预设。
 
-wave/coil 按路径弧长分配整数周期，并在端点渐收。double 用两条偏移线在端点汇合；amplitude 控制半间距。此阶段注册的是预设字典，不接受自定义渲染回调。
+wave 按路径弧长分配整数周期，并在端点渐收。coil 使用整圈加末尾半圈拟合可见边长，不做端点渐收；短边等比缩小半圈。gluon 预设振幅为 0.168，`gluon-aspect` 默认 1.1，控制纵向卷曲幅度与振幅之比（允许非负数）；`wavelength` 是拟合前的目标节距。曲线通过弧长标架映射并采样。double 用两条偏移线在端点汇合；amplitude 控制半间距。此阶段注册的是预设字典，不接受自定义渲染回调。
 
 ## 顶点
 
