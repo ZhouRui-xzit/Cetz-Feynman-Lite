@@ -25,7 +25,7 @@
 #v(16mm)
 #align(center, include "snippets/compton.typ")
 #v(1fr)
-#text(size: 12pt)[Zhou Rui]
+#text(size: 12pt)[Rotor]
 
 Development edition · September 2026
 

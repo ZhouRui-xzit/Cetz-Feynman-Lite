@@ -128,7 +128,7 @@ Registration combines existing line styles; it does not add a rendering algorith
 ```typst
 momentum: (
   label: $p$, direction: "forward", side: "left",
-  at: 0.5, span: 0.3, offset: 0.25,
+  at: 0.5, span: 0.3, offset: 0.25, label-offset: 0.35,
 )
 ```
 
@@ -139,10 +139,12 @@ momentum: (
   ([at], [0.5 / number], [Midpoint of the arrow interval, in normalized arc length of the complete centerline.]),
   ([span], [0.3 / positive number], [Fraction of the path covered by the arrow. Both at − span/2 and at + span/2 must lie between 0 and 1.]),
   ([offset], [0.25 / positive number], [Distance from the centerline to the momentum arrow in canvas units. The label moves with the arrow.]),
+  ([label-offset], [0.20 / non-negative number], [Additional outward displacement of the label from the momentum arrow, in canvas units. Must be finite; zero places the label on the arrow path.]),
 )
 
-*Momentum labels have no independent offset parameter.*
-The label is placed at at, another 0.18 canvas units outside the momentum arrow.
+Use momentum.label-offset to move only the label, leaving the arrow unchanged.
+The label is placed at at, outward on the side selected by momentum.side.
+For example, label-offset: 0.35 gives more clearance than the default 0.20.
 The edge's label-offset affects only the propagator label.
 
 The fermion-flow arrow sits at the midpoint of the trimmed visible path.

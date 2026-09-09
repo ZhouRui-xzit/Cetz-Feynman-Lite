@@ -1,5 +1,8 @@
 # 开发与验收
 
+发布包准备：运行 `python scripts/release.py`（Python 3.11+），详见 [发布指南](docs/releasing.md)。
+发布目录采用白名单，不包含 `output/`、`phi4-demo/` 或参考仓库；本地文件保持不动。
+
 正式入口是 `lib.typ`，生产源码仅依赖 `src/` 与 CeTZ；示例共享数据放在 `examples/data/`，测试通过相对导入复用。`phi4-demo/` 是独立历史代码，不参与正式库 API 演进。
 
 ## 本地检查

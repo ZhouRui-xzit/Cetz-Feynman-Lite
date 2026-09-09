@@ -10,6 +10,9 @@ foreach ($entry in @($tests + $examples)) {
     Write-Output "PASS $($entry.Name)"
 }
 $cases = @(
+    @('negative momentum label offset', 'diagram-data(vertices:vs,edges:(("a","b",(momentum:(label-offset:-0.1))),))', 'invalid momentum label offset'),
+    @('length momentum label offset', 'diagram-data(vertices:vs,edges:(("a","b",(momentum:(label-offset:1pt))),))', 'invalid momentum label offset'),
+    @('infinite momentum label offset', 'diagram-data(vertices:vs,edges:(("a","b",(momentum:(label-offset:calc.inf))),))', 'invalid momentum label offset'),
     @('invalid external gap', 'diagram-data(layout:(external-gap:0))', 'external-gap must be finite and positive'),
     @('unknown layout key', 'diagram-data(layout:(typo:true))', 'unknown layout option'),
     @('unknown main vertex', 'diagram-data(vertices:vs,layout:(main-lines:(("a","missing"),)))', 'unknown main-line vertex'),

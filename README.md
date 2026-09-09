@@ -1,103 +1,226 @@
 # CeTZ Feynman Lite
 
-纯 Typst 的轻量费曼图绘图库，基于 CeTZ 0.5.2。支持传播子样式、粒子流向、独立动量标注，以及无需逐点坐标的可选布局约束。
+Draw Feynman diagrams with customizable propagators, vertices and momentum arrows
+inside a CeTZ canvas.
 
-正式入口为 `lib.typ`。运行需 **Typst CLI 0.15.0**（当前验收版本）；首次编译需要下载 CeTZ 包或已有本地缓存。正式库不依赖 Python。
+**Release candidate 0.1.0. Not yet published on Typst Universe.**
+Requires Typst 0.15.0 or newer and CeTZ 0.5.2. The library itself needs no Python.
 
-## 快速开始
+## Quick start
 
-在项目根目录创建 Typst 文件：
+![Electron self-energy](docs/readme-examples/self-energy.svg)
+
+The versioned import below works after installing the local release candidate,
+or after publication. From a source checkout, replace it with `"lib.typ"`
+when the document is at the repository root.
 
 ```typst
 #import "@preview/cetz:0.5.2"
-#import "lib.typ": feynman
+#import "@preview/cetz-feynman-lite:0.1.0": feynman
+#set page(width: auto, height: auto, margin: 8mm)
 
 #cetz.canvas(length: 10mm, {
   feynman(
     ("i", "a", (particle: "fermion", momentum: (label: $p$,))),
     ("a", "b", (particle: "fermion")),
     ("b", "o", (particle: "fermion")),
-    ("a", "b", (
-      particle: "photon",
-      route: (side: "above", level: 1),
-    )),
+    ("a", "b", (particle: "photon",
+      route: (side: "above", level: 1))),
     incoming: ("i",), outgoing: ("o",),
     layout: (main-lines: (("i", "a", "b", "o"),)),
   )
 })
 ```
 
-这会绘制电子自能图：电子线水平排列，光子弧位于上方。坐标、间距使用画布单位，线宽使用 Typst 长度。跨目录导入时调整 `lib.typ` 相对路径。
+## Examples
 
-```powershell
-# 在仓库根目录执行
-New-Item -ItemType Directory -Force output | Out-Null
-typst compile examples/quickstart.typ output/quickstart.pdf --root .
-typst compile examples/bhabha.typ output/bhabha.pdf --root .
-./scripts/check.ps1
+### Gluon loop
+
+![Gluon self-energy loop](docs/readme-examples/gluon-loop.svg)
+
+Curly propagators with two independently routed internal edges.
+
+```typst
+#import "@preview/cetz:0.5.2"
+#import "@preview/cetz-feynman-lite:0.1.0": feynman
+#set page(width: auto, height: auto, margin: 8mm)
+
+#cetz.canvas(length: 10mm, {
+  feynman(
+    ("i", "a", (particle: "gluon")),
+    ("a", "b", (particle: "gluon",
+      route: (side: "above", level: 1))),
+    ("a", "b", (particle: "gluon",
+      route: (side: "below", level: 1))),
+    ("b", "o", (particle: "gluon")),
+    incoming: ("i",), outgoing: ("o",),
+    layout: (main-lines: (("i", "a", "b", "o"),)),
+  )
+})
 ```
 
-## 可以做什么
+### A custom interaction vertex
 
-- scalar、fermion、photon、gluon、ghost、double 预设，可注册自己的样式。
-- 直线、圆弧、贝塞尔、自环和平行边；点、叉、圆和 blob 顶点。
-- 粒子流向和动量箭头独立控制；正电子箭头可与动量方向相反。
-- 自动链/环布局，或通过 `main-lines`、外腿顺序、跨接边 `side/level` 控制构图。
-- `layout.external-gap` 调整外腿展开间距，默认 2.4。
-- `crossing-gap` 可切断下层光子波纹的局部区间，支持透明背景。
+![Colored interaction vertex](docs/readme-examples/custom-vertex.svg)
 
-## 示例导航
+Set a marker, fill and label without specifying vertex coordinates.
 
-| 示例 | 内容 |
+```typst
+#import "@preview/cetz:0.5.2"
+#import "@preview/cetz-feynman-lite:0.1.0": feynman
+#set page(width: auto, height: auto, margin: 8mm)
+
+#cetz.canvas(length: 12mm, {
+  feynman(
+    ("i", "v", (particle: "fermion")),
+    ("v", "o", (particle: "fermion")),
+    ("v", "g", (particle: "photon", style: (paint: blue))),
+    vertices: (
+      (id: "i", role: "incoming"),
+      (id: "v", marker: "blob", size: 0.25,
+        fill: blue.lighten(85%), stroke: 1pt + blue,
+        label: $Gamma$, label-offset: (0, 0.5)),
+      (id: "o", role: "outgoing"),
+      (id: "g", role: "outgoing"),
+    ),
+  )
+})
+```
+
+### Compton scattering: s channel
+
+![Compton s channel](docs/readme-examples/compton-s.svg)
+
+Incoming particles are on the left, outgoing particles on the right. The internal electron carries momentum `p₁ + k₁`.
+
+```typst
+#import "@preview/cetz:0.5.2"
+#import "@preview/cetz-feynman-lite:0.1.0": feynman
+#set page(width: auto, height: auto, margin: 8mm)
+
+#cetz.canvas(length: 10mm, {
+  feynman(
+    ("i", "a", (particle: "fermion")),
+    ("j", "a", (particle: "photon")),
+    ("a", "b", (particle: "fermion",
+      momentum: (label: $p_1 + k_1$, label-offset: 0.35,
+        span: 0.5))),
+    ("b", "o", (particle: "fermion")),
+    ("b", "g", (particle: "photon")),
+    vertices: (
+      (id: "i", role: "incoming",
+        label: $e^-(p_1)$,
+        label-offset: (-0.8, 0)),
+      (id: "j", role: "incoming",
+        label: $gamma(k_1)$,
+        label-offset: (-0.8, 0)),
+      (id: "a"), (id: "b"),
+      (id: "o", role: "outgoing",
+        label: $e^-(p_2)$,
+        label-offset: (0.8, 0)),
+      (id: "g", role: "outgoing",
+        label: $gamma(k_2)$,
+        label-offset: (0.8, 0)),
+    ),
+    layout: (main-lines: (("a", "b"),),
+      incoming-order: ("i", "j"),
+      outgoing-order: ("o", "g")),
+  )
+})
+```
+
+### Compton scattering: u channel
+
+![Compton u channel](docs/readme-examples/compton-u.svg)
+
+The internal electron carries momentum `p₁ − k₂`. The photon crossing is not a vertex; `crossing-gap` marks it with a gap.
+
+```typst
+#import "@preview/cetz:0.5.2"
+#import "@preview/cetz-feynman-lite:0.1.0": feynman
+#set page(width: auto, height: auto, margin: 8mm)
+
+#cetz.canvas(length: 10mm, {
+  feynman(
+    ("i", "a", (particle: "fermion")),
+    ("j", "b", (particle: "photon",
+      route: (side: "below", level: 1))),
+    ("a", "b", (particle: "fermion",
+      momentum: (label: $p_1 - k_2$, label-offset: 0.35,
+      span: 0.5))),
+    ("b", "o", (particle: "fermion")),
+    ("a", "g", (particle: "photon",
+      route: (side: "below", level: 1))),
+    vertices: (
+      (id: "i", role: "incoming",
+        label: $e^-(p_1)$, label-offset: (-0.8,
+        0)),
+      (id: "j", role: "incoming",
+        label: $gamma(k_1)$, label-offset: (-0.8,
+        0)),
+      (id: "a"),
+      (id: "b"),
+      (id: "o", role: "outgoing",
+        label: $e^-(p_2)$, label-offset: (0.8,
+        0)),
+      (id: "g", role: "outgoing",
+        label: $gamma(k_2)$, label-offset: (0.8,
+        0)),
+    ),
+    layout: (main-lines: (("i", "a", "b", "o"),),
+      incoming-order: ("i", "j"),
+      outgoing-order: ("o", "g")),
+    crossing-gap: 0.12,
+  )
+})
+```
+
+The two Compton diagrams give the s- and u-channel tree-level contributions.
+The examples illustrate drawing conventions; amplitudes are not evaluated.
+[Browse the example sources](docs/readme-examples/README.md).
+
+## Documentation
+
+- [User guide source](docs/quickstart.typ): code and diagrams side by side, followed by the API reference.
+- [API chapter source](docs/api-reference.typ): vertex, edge, style, momentum and layout fields.
+- [Compton s-channel example](docs/snippets/compton.typ).
+- [Compton u-channel example](docs/snippets/compton-u.typ).
+
+The release builder adds a compiled PDF manual to this list in the submission copy.
+
+## Public API
+
+| Definition | Purpose |
 |---|---|
-| [quickstart.typ](examples/quickstart.typ) | 最小三线顶点，CeTZ 画布组合 |
-| [gallery.typ](examples/gallery.typ) | 全部传播子、顶点、曲线和标注 |
-| [topology.typ](examples/topology.typ) | 自动链、triangle、box、穿点避让 |
-| [qed.typ](examples/qed.typ) | 带动量的电子–μ 子散射、康普顿 s 道 |
-| [compton-u.typ](examples/compton-u.typ) | 康普顿 u 道，入射/出射和动量说明 |
-| [bhabha.typ](examples/bhabha.typ) | Bhabha s/t 道及正电子箭头 |
-| [gluons.typ](examples/gluons.typ) | 三/四胶子顶点、胶子交换，以及胶子/鬼场/夸克圈自能示例 |
-| [qcd-processes.typ](examples/qcd-processes.typ) | qQ、qg、gg 散射，树级、一圈 box 与两圈 planar double box |
-| [ew-decays.typ](examples/ew-decays.typ) | W、Z、顶夸克、μ 子衰变，以及 WZ/WW 一圈箱图 |
-| [penguin.typ](examples/penguin.typ) | CeTZ 风格 b → sγ 电磁企鹅图，带动量标注 |
-| [penguin-auto.typ](examples/penguin-auto.typ) | 同一企鹅图的纯自动布局，无坐标、控制点或布局约束 |
-| [qed-loops.typ](examples/qed-loops.typ) | 10 个 QED 自动布局案例，覆盖树级至两圈 |
-| [qed-layout.typ](examples/qed-layout.typ) | 同一批 QED 图的默认/约束布局对照 |
-| [photon-crossings.typ](examples/photon-crossings.typ) | 光子交叉缺口、彩色与透明背景 |
+| `feynman(..args, crossing-gap: 0)` | Return drawing elements for a CeTZ canvas. |
+| `diagram-data(..connections, vertices: (), edges: (), incoming: (), outgoing: (), registry: styles, layout: (:))` | Normalize and lay out a graph; return vertices, edges, positions and routes. |
+| `draw-diagram(result, crossing-gap: 0)` | Draw previously prepared graph data. |
+| `render(result, unit: 9mm, crossing-gap: 0)` | Render graph data in a standalone canvas. |
+| `styles` | Built-in scalar, fermion, photon, gluon, ghost and double presets. |
+| `register-style(registry, name, definition)` | Return a registry with a new named preset. |
 
-编译结果写入 `output/`，不纳入版本控制。多页 PNG 使用 `output/name-{p}.png`；所有示例及预览均可由检查脚本重新生成。
+Edges accept local style overrides, labels, independent momentum arrows, bends,
+Bézier control points and self-loop options. Vertices accept markers, size, fill,
+stroke and labels; coordinates are optional. Layout supports main lines, external
+ordering and external spacing.
 
-## 文档
+Coordinates and offsets use canvas units. Line widths use Typst lengths.
+Arrow direction and momentum direction are independent.
 
-- [图文入门源码](docs/quickstart.typ)：CeTZ 风格代码与效果并排，包含无坐标顶点定制和完整康普顿案例。编译：`typst compile docs/quickstart.typ output/docs-quickstart.pdf --root .`。
-- [API 参考](docs/api.md)：边、顶点、预设、动量、单位及边界。
-- [布局约束](docs/layout.md)：主线、外腿顺序、跨接层次及固定坐标冲突。
-- [QED 验收报告](docs/qed-tests.md)：测试范围、物理结构断言及视觉限制。
-- [开发指南](CONTRIBUTING.md)：目录、测试和提交检查。
-- [开发历史](docs/development-history.md)：按阶段记录的实现过程，早期限制以当前 API 文档为准。
+## Limits
 
-## 项目结构
+Layout is deterministic and rule-based. It does not guarantee label avoidance
+or optimal placement for arbitrary graphs. Crossing gaps currently apply only to
+arrowless wave/wave intersections. The library does not compute amplitudes,
+generate all diagrams of a theory, or validate physical conservation laws.
 
-```text
-lib.typ                  正式公开入口
-src/                     模型、布局约束、几何、交叉处理与渲染
-examples/                可直接编译的 CeTZ 示例
-  data/                  示例与测试共享的 QED/QCD 案例
-tests/                   数据、几何、布局及物理结构回归断言
-scripts/check.ps1        完整验收与预览生成
-docs/                    API、布局、验收与开发历史
-output/                  本地生成文件（Git 忽略）
-phi4-demo/               独立历史演示，不属于正式 API
-```
+## Local development
 
-## 当前边界
+Run `./scripts/check.ps1` for regression checks, then
+`python scripts/release.py` (Python 3.11+) to create and validate a submission.
+The generated path is recorded in `output/latest-release.txt`.
 
-这是绘图库，不推导振幅、检查动量守恒或自动生成所有微扰图。QED 三价顶点检查只用于验收案例，不限制用户绘图。
 
-默认布局是确定性的轻量规则，复杂图推荐声明主线与路由。尚不支持通用标签/动量避让、主线共享顶点或完整图布局求解器。交叉缺口只处理无箭头的 wave/wave；弧长与避碰使用有限采样。
+## License
 
-`phi4-demo/` 保留旧 theory 接口及专用算法，源码和说明独立；不要与根目录 API 混用。
-
-## 许可证
-
-见 [LICENSE](LICENSE)。
+[MIT](LICENSE). See [CHANGELOG](CHANGELOG.md) for release notes.

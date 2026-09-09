@@ -11,7 +11,7 @@
   let length = distance(points.last(), points.at(-2))
   assert(length > 0.000001, message: "degenerate momentum arrow")
   (points: points, tip: points.last(), direction: mul(d, 1/length), label: m.label,
-    label-position: offset-point(route.table, m.at, offset + if offset > 0 {0.18} else {-0.18}))
+    label-position: offset-point(route.table, m.at, offset + if offset > 0 {m.label-offset} else {-m.label-offset}))
 }
 #let arrow-data(route, at: 0.5) = {
   let f = frame(route.table, route.start + at*(route.end - route.start))

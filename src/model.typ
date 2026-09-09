@@ -62,12 +62,13 @@
     assert(number(result.label-at) and 0 <= result.label-at and result.label-at <= 1, message: "invalid label position")
     assert(number(result.label-offset), message: "invalid edge label offset")
     if result.momentum != none {
-      keys(result.momentum, ("label", "direction", "side", "at", "span", "offset"), "momentum")
-      let m = (label: none, direction: "forward", side: "left", at: 0.5, span: 0.3, offset: 0.25, ..result.momentum)
+      keys(result.momentum, ("label", "direction", "side", "at", "span", "offset", "label-offset"), "momentum")
+      let m = (label: none, direction: "forward", side: "left", at: 0.5, span: 0.3, offset: 0.25, label-offset: 0.20, ..result.momentum)
       assert(("forward", "backward").contains(m.direction), message: "invalid momentum direction")
       assert(("left", "right").contains(m.side), message: "invalid momentum side")
       assert(number(m.at) and number(m.span) and m.span > 0 and m.at - m.span/2 >= 0 and m.at + m.span/2 <= 1, message: "invalid momentum interval")
       assert(number(m.offset) and m.offset > 0, message: "invalid momentum offset")
+      assert(number(m.label-offset) and m.label-offset >= 0, message: "invalid momentum label offset")
       result.momentum = m
     }
     result

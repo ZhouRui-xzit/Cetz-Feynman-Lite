@@ -8,6 +8,7 @@
       route: (side: "below", level: 1))),
     ("a", "b", (particle: "fermion",
       momentum: (label: $p_1 - k_2$,
+        label-offset: 0.35,
       span: 0.5))),
     ("b", "o", (particle: "fermion")),
     ("a", "g", (particle: "photon",

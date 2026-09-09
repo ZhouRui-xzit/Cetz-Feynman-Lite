@@ -12,6 +12,17 @@
 #near(m.points.first(), (1.4, 0.25))
 #near(m.points.last(), (2.6, 0.25))
 #near(m.direction, (1, 0))
+#near(m.label-position, (2, 0.45))
+#for side in ("left", "right") {
+  for direction in ("forward", "backward") {
+    let baseline = momentum-data(data(momentum: (side: side, direction: direction)).routes.first())
+    for gap in (0, 0.35) {
+      let changed = momentum-data(data(momentum: (side: side, direction: direction, label-offset: gap)).routes.first())
+      assert(changed.points == baseline.points)
+      near(changed.label-position, (2, (0.25 + gap)*(if side == "left" {1} else {-1})))
+    }
+  }
+}
 #let backward = data(particle: "fermion", arrow: "backward", momentum: (direction: "forward", side: "right",)).routes.first()
 #near(arrow-data(backward).direction, (-1, 0))
 #near(momentum-data(backward).direction, (1, 0))

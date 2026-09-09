@@ -1,5 +1,7 @@
 # Reproducible Typst build products (including the historical demo).
 **/output/
+**/phi4-demo/
+**/tikz-feynman/
 tests/invalid-temp.typ
 __pycache__/
 *.pyc

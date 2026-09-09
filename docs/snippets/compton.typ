@@ -7,6 +7,7 @@
     ("j", "a", (particle: "photon")),
     ("a", "b", (particle: "fermion",
       momentum: (label: $p_1 + k_1$,
+        label-offset: 0.35,
         span: 0.5))),
     ("b", "o", (particle: "fermion")),
     ("b", "g", (particle: "photon")),
