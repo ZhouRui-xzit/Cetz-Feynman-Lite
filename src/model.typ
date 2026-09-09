@@ -31,9 +31,9 @@
       assert(not ("from" in options) and not ("to" in options), message: "tuple options cannot override endpoints")
       e = (from: e.at(0), to: e.at(1), ..options)
     }
-    keys(e, ("id", "from", "to", "particle", "style", "arrow", "bend", "controls", "loop-size", "loop-aspect", "loop-angle", "momentum", "label", "label-at", "label-offset"), "edge")
+    keys(e, ("id", "from", "to", "particle", "style", "arrow", "bend", "controls", "route", "loop-size", "loop-aspect", "loop-angle", "momentum", "label", "label-at", "label-offset"), "edge")
     let result = (id: "edge-" + str(i), particle: "scalar", bend: auto, controls: none,
-      momentum: none,
+      momentum: none, route: none,
       label: none, label-at: 0.5, label-offset: 0.22, ..e)
     assert(type(result.id) == str and result.id != "", message: "invalid edge ID")
     assert(ids.contains(result.at("from", default: none)) and ids.contains(result.at("to", default: none)), message: "unknown endpoint")
@@ -45,6 +45,14 @@
     assert(result.controls == none or (type(result.controls) == array and result.controls.len() == 2 and result.controls.all(coordinate)), message: "invalid controls")
     assert(result.controls == none or (result.from != result.to and result.bend == auto), message: "controls require non-loop edge without bend")
     assert(result.from != result.to or result.bend == auto, message: "self-loop cannot have bend")
+    if result.route != none {
+      keys(result.route, ("side", "level"), "route")
+      result.route = (side: "above", level: 1, ..result.route)
+      assert(("above", "below").contains(result.route.side), message: "invalid route side")
+      assert(type(result.route.level) == int and result.route.level >= 1, message: "route level must be a positive integer")
+      assert(result.from != result.to and result.bend == auto and result.controls == none,
+        message: "route requires non-loop edge without bend or controls")
+    }
     assert(result.from == result.to or not ("loop-size", "loop-aspect", "loop-angle").any(k => k in e), message: "loop parameters require self-loop")
     if result.from == result.to {
       result = (loop-size: 0.65, loop-aspect: 1, loop-angle: auto, ..result)

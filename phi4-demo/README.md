@@ -1,5 +1,7 @@
 # Topology-first phi4 demo
 
+这是独立历史演示；正式库请从 [项目首页](../README.md) 使用根目录 `lib.typ`。文中 `output/` 文件由下列命令在本地生成，不纳入版本控制。
+
 纯 Typst 布局与路由，CeTZ 0.5.2 渲染。已用 Typst 0.15.0 编译验收。
 
 ## 使用

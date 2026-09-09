@@ -1,10 +1,10 @@
 // Public API. diagram-data is pure data; feynman returns CeTZ draw elements.
 #import "src/styles.typ": styles, register-style
 #import "src/model.typ": normalize
-#import "src/layout.typ": layout
+#import "src/layout.typ": layout as layout-graph
 #import "src/paths.typ": prepare
 #import "src/render.typ": draw-diagram, render
-#let diagram-data(..connections, vertices: (), edges: (), incoming: (), outgoing: (), registry: styles) = {
+#let diagram-data(..connections, vertices: (), edges: (), incoming: (), outgoing: (), registry: styles, layout: (:)) = {
   assert(connections.named() == (:), message: "unknown feynman option")
   assert(edges.len() == 0 or connections.pos().len() == 0, message: "use edges or positional connections, not both")
   let input = if edges.len() > 0 {edges} else {connections.pos()}
@@ -16,6 +16,6 @@
   } else {
     assert(incoming.len() == 0 and outgoing.len() == 0, message: "set roles on explicit vertices")
   }
-  prepare(layout(normalize(vertices, input, registry: registry)))
+  prepare(layout-graph(normalize(vertices, input, registry: registry), options: layout))
 }
-#let feynman(..args) = draw-diagram(diagram-data(..args))
+#let feynman(..args, crossing-gap: 0) = draw-diagram(diagram-data(..args), crossing-gap: crossing-gap)

@@ -1,38 +1,25 @@
 #import "@preview/cetz:0.5.2"
-#import "paths.typ": frame, offset-point, add, mul
+#import "paths.typ": offset-point, add, mul
 #import "annotations.typ": momentum-data, arrow-data
+#import "strokes.typ": stroke-points
+#import "crossings.typ": crossing-parts
 #let arrowhead(tip, direction, stroke) = {
   import cetz.draw: line
   let normal = (-direction.at(1), direction.at(0))
   let back = add(tip, mul(direction, -0.13))
   line(add(back, mul(normal, 0.06)), tip, add(back, mul(normal, -0.06)), stroke: stroke)
 }
-#let draw-diagram(result) = {
+#let draw-diagram(result, crossing-gap: 0) = {
   import cetz.draw: *
+  let sampled = (:)
+  for route in result.routes { sampled.insert(route.id, stroke-points(route)) }
+  let parts = crossing-parts(result, sampled, gap: crossing-gap)
   for route in result.routes {
     let st = route.style
     let stroke = (paint: st.paint, thickness: st.thickness,
       dash: if st.line == "dashed" {"dashed"} else if st.line == "dotted" {"dotted"} else {"solid"})
-    let length = route.table.length*(route.end - route.start)
-    let cycles = calc.max(1, calc.round(length/st.wavelength))
-    let steps = int(calc.max(64, cycles*24))
-    let sample(offset-sign: 1) = range(steps+1).map(i => {
-      let t = i/steps
-      let s = route.start + t*(route.end - route.start)
-      let f = frame(route.table, s)
-      let taper = calc.min(1, t*12, (1-t)*12)
-      if st.line == "double" {
-        add(f.point, mul(f.normal, offset-sign*st.amplitude*taper))
-      } else if st.line == "wave" {
-        add(f.point, mul(f.normal, st.amplitude*calc.sin(t*cycles*360deg)*taper))
-      } else if st.line == "coil" {
-        let angle = t*cycles*360deg
-        add(add(f.point, mul(f.normal, st.amplitude*calc.sin(angle)*taper)),
-          mul(f.tangent, st.amplitude*1.5*(calc.cos(angle)-1)*taper))
-      } else { f.point }
-    })
-    line(..sample(), stroke: stroke)
-    if st.line == "double" { line(..sample(offset-sign: -1), stroke: stroke) }
+    for points in parts.at(route.id) { line(..points, stroke: stroke) }
+    if st.line == "double" { line(..stroke-points(route, offset-sign: -1), stroke: stroke) }
     if route.arrow != "none" {
       let a = arrow-data(route)
       arrowhead(a.tip, a.direction, (paint: st.paint, thickness: st.thickness))
@@ -59,4 +46,4 @@
     }
   }
 }
-#let render(result, unit: 9mm) = cetz.canvas(length: unit, draw-diagram(result))
+#let render(result, unit: 9mm, crossing-gap: 0) = cetz.canvas(length: unit, draw-diagram(result, crossing-gap: crossing-gap))

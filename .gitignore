@@ -1,0 +1,7 @@
+# Reproducible Typst build products (including the historical demo).
+**/output/
+tests/invalid-temp.typ
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
