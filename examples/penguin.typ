@@ -1,7 +1,7 @@
 // typst compile examples/penguin.typ output/penguin.pdf --root .
 // Representative b -> s gamma contribution, photon emitted from the top line.
 // Reference: https://ep-news.web.cern.ch/you-have-love-penguins
-#import "@preview/cetz:0.5.2"
+#import "@preview/cetz:0.5.3"
 #import "../lib.typ": feynman
 #set page(width: auto, height: auto, margin: 10mm)
 #set text(size: 11pt)

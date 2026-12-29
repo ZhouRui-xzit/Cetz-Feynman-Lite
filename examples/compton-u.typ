@@ -1,5 +1,5 @@
 // typst compile examples/compton-u.typ output/compton-u.pdf --root .
-#import "@preview/cetz:0.5.2"
+#import "@preview/cetz:0.5.3"
 #import "../lib.typ": feynman
 #import "data/qed-constrained.typ": constrained
 #let case = constrained.at(1)

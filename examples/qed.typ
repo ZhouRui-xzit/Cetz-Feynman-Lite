@@ -1,7 +1,7 @@
 // Run from the repository root:
 // typst compile examples/qed.typ output/qed.pdf --root .
 // typst compile examples/qed.typ output/qed-{p}.png --format png --ppi 160 --root .
-#import "@preview/cetz:0.5.2"
+#import "@preview/cetz:0.5.3"
 #import "../lib.typ": feynman
 
 #set page(width: auto, height: auto, margin: 10mm)

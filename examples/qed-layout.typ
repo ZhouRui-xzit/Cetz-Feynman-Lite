@@ -1,4 +1,4 @@
-#import "@preview/cetz:0.5.2"
+#import "@preview/cetz:0.5.3"
 #import "../lib.typ": feynman
 #import "data/qed-cases.typ": cases
 #import "data/qed-constrained.typ": constrained

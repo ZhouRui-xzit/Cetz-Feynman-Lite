@@ -26,7 +26,7 @@
   /// A mapping from particle names to propagator styles.
   /// -> dictionary
   registry: styles,
-  /// Optional main lines, external ordering and spacing. See the layout fields.
+  /// Automatic recognition (infer), main lines, external ordering and spacing.
   /// -> dictionary
   layout: (:),
 ) = {

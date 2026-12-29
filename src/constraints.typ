@@ -2,8 +2,9 @@
 #import "paths.typ": distance
 
 #let check-layout(graph, options) = {
-  keys(options, ("main-lines", "incoming-order", "outgoing-order", "external-gap"), "layout")
-  let result = (main-lines: (), incoming-order: (), outgoing-order: (), external-gap: 2.4, ..options)
+  keys(options, ("main-lines", "incoming-order", "outgoing-order", "external-gap", "infer"), "layout")
+  let result = (infer: true, main-lines: (), incoming-order: (), outgoing-order: (), external-gap: 2.4, ..options)
+  assert(type(result.infer) == bool, message: "layout infer must be a boolean")
   assert(number(result.external-gap) and result.external-gap > 0, message: "external-gap must be finite and positive")
   let ids = graph.vertices.map(v => v.id)
   assert(type(result.main-lines) == array, message: "main-lines must be an array")
@@ -53,11 +54,7 @@
   })
 }
 
-#let constrain(graph, positions, options) = {
-  let lines = options.main-lines
-  let members = lines.flatten()
-  let explicit = graph.vertices.filter(v => v.at != auto).map(v => v.id)
-  let locked = (explicit + members).dedup()
+#let position-lines(lines, positions, explicit) = {
   let row-anchors = (:)
   for (row, line) in lines.enumerate() {
     let fixed = line.filter(id => explicit.contains(id))
@@ -80,6 +77,15 @@
       if not explicit.contains(id) { positions.insert(id, (xs.at(i), -rows.at(row))) }
     }
   }
+  positions
+}
+
+#let constrain(graph, positions, options) = {
+  let lines = options.main-lines
+  let members = lines.flatten()
+  let explicit = graph.vertices.filter(v => v.at != auto).map(v => v.id)
+  let locked = (explicit + members).dedup()
+  positions = position-lines(lines, positions, explicit)
 
   let internal = graph.vertices.filter(v => v.role == "interaction").map(v => v.id)
   let adjacent(id) = {

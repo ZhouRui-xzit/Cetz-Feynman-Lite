@@ -1,5 +1,5 @@
 // typst compile examples/qcd-processes.typ output/qcd-processes.pdf --root .
-#import "@preview/cetz:0.5.2"
+#import "@preview/cetz:0.5.3"
 #import "../lib.typ": feynman
 #import "data/qcd-cases.typ": cases
 #set page(width: 220mm, height: auto, margin: 12mm)

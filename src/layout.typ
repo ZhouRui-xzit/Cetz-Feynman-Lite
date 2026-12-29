@@ -1,4 +1,5 @@
 #import "geometry.typ": point
+#import "inference.typ": infer-layout
 #import "paths.typ": distance, sub
 #import "constraints.typ": check-layout, constrain, main-edges, bridge-path
 
@@ -95,11 +96,19 @@
 #let hits(path, edge, vertices, positions) = {
   let others = vertices.filter(v => v.id != edge.from and v.id != edge.to)
   if others.len() == 0 { return () }
-  let samples = range(193).map(i => point(path, i/192))
+  // One segment suffices for lines. Reject distant vertices against
+  // the bounding box of the same polyline used by the precise test.
+  let samples = if path.kind == "line" {path.points} else {range(193).map(i => point(path, i/192))}
+  let xs = samples.map(p => p.first())
+  let ys = samples.map(p => p.last())
+  let (xmin, xmax) = (calc.min(..xs), calc.max(..xs))
+  let (ymin, ymax) = (calc.min(..ys), calc.max(..ys))
   others.filter(v => {
     let p = positions.at(v.id)
     let radius = calc.max(0.06, if v.marker == "none" {0} else if v.marker == "cross" {v.size*calc.sqrt(2)} else {v.size})
-    range(192).any(i => {
+    if (p.at(0)+radius < xmin or p.at(0)-radius > xmax or
+      p.at(1)+radius < ymin or p.at(1)-radius > ymax) { return false }
+    range(samples.len()-1).any(i => {
       let a = samples.at(i)
       let b = samples.at(i+1)
       let d = sub(b, a)
@@ -109,9 +118,7 @@
     })
   }).map(v => v.id)
 }
-// All paths run from the declared edge.from to edge.to. No ID-based arrow sign.
-#let layout(graph, options: (:)) = {
-  let constraints = check-layout(graph, options)
+#let default-positions(graph, constraints) = {
   let positions = internal-positions(graph, external-gap: constraints.external-gap)
   let vs = graph.vertices
   for v in vs.filter(v => v.at != auto) { positions.insert(v.id, v.at) }
@@ -148,7 +155,16 @@
   if constraints.main-lines.len() > 0 or constraints.incoming-order.len() > 0 or constraints.outgoing-order.len() > 0 {
     positions = constrain(graph, positions, constraints)
   }
-  let backbone = main-edges(graph, constraints)
+  positions
+}
+
+// All paths run from the declared edge.from to edge.to. No ID-based arrow sign.
+#let layout(graph, options: (:)) = {
+  let constraints = check-layout(graph, options)
+  let inferred = infer-layout(graph, constraints)
+  let vs = graph.vertices
+  let positions = if inferred == none { default-positions(graph, constraints) } else { inferred.positions }
+  let backbone = if inferred == none { main-edges(graph, constraints) } else { inferred.backbone }
   let routes = graph.edges.map(e => {
     let a = positions.at(e.from)
     let b = positions.at(e.to)
@@ -161,6 +177,8 @@
     } else {
       assert(a != b, message: "distinct endpoints have coincident coordinates")
       if e.route != none { bridge-path(a, b, e.route) }
+      else if inferred != none and e.id in inferred.bridges { bridge-path(a, b, inferred.bridges.at(e.id)) }
+      else if inferred != none and e.id in inferred.bends { arc-path(a, b, inferred.bends.at(e.id)) }
       else if e.controls != none {
         (kind: "cubic", points: (a, ..e.controls, b))
       } else {

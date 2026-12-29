@@ -11,7 +11,7 @@
 )
 #set text(font: "Libertinus Serif", lang: "en", size: 11pt)
 #set par(leading: 0.55em)
-#show raw: set text(font: "Cascadia Mono", size: 9pt)
+#show raw: set text(font: "DejaVu Sans Mono", size: 9pt)
 #set heading(numbering: "1.1")
 #show heading.where(level: 1): set text(size: 19pt)
 #show heading.where(level: 2): set text(size: 13pt)
@@ -29,7 +29,7 @@
 
 Development edition · September 2026
 
-Examples verified with Typst 0.15.0 and CeTZ 0.5.2.
+Examples verified with Typst 0.15.1 and CeTZ 0.5.3.
 The API reference is generated with tidy 0.4.3.
 #pagebreak()
 #outline(title: [Contents], depth: 2)
@@ -77,7 +77,8 @@ The library draws diagrams; it does not calculate amplitudes or validate physica
 #demo("Fermion flow and momentum", "snippets/momentum.typ", [
   In #$Z -> e^- e^+$, the positron's fermion-flow arrow points toward the vertex,
   while its momentum points outward. Set #raw("arrow") and #raw("momentum") independently.
-  Directions and sides are relative to the edge's start → end order.
+  Directions and sides follow the edge's start → end order.
+  Use #raw("label-offset: auto") for measured clearance from the momentum arrow.
 ])
 #pagebreak()
 #demo("Parallel edges and layout", "snippets/loop.typ", [

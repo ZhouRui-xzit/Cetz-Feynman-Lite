@@ -1,9 +1,9 @@
 # Local release preparation
 
-The manifest declares the supported compiler floor as Typst 0.15.0, the version
-used for release validation. Older compilers are not currently claimed supported.
+The minimum Typst version is 0.15.0. The latest local validation used Typst
+0.15.1, CeTZ 0.5.3 and tidy 0.4.3.
 
-1. Run `./scripts/check.ps1` from the repository root.
+1. Run `python3 scripts/check.py` or `./scripts/check.ps1` from the repository root.
 2. Run `python scripts/release.py` with Python 3.11 or newer.
 3. Read `output/latest-release.txt` for the fresh submission directory.
 4. Review the generated `docs/manual.pdf` and `manifest.json` next to the build.

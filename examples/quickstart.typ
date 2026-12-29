@@ -1,4 +1,4 @@
-#import "@preview/cetz:0.5.2"
+#import "@preview/cetz:0.5.3"
 #import "../lib.typ": feynman
 #set page(width: auto, height: auto, margin: 8mm)
 #cetz.canvas(length: 10mm, {

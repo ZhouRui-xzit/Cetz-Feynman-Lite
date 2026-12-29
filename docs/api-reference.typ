@@ -10,9 +10,10 @@ and offsets use canvas units. CeTZ's #raw("length") sets their physical scale.
 Line widths use Typst lengths; labels accept Typst content.
 
 #let params(..rows) = table(
-  columns: (1.25fr, 1.1fr, 2.6fr), inset: 7pt,
+  columns: (1.25fr, 1.1fr, 2.6fr),
+  inset: 7pt,
   stroke: 0.4pt + luma(80%),
-  fill: (x, y) => if y == 0 {luma(93%)} else {none},
+  fill: (x, y) => if y == 0 { luma(93%) } else { none },
   table.header([*Field*], [*Default / type*], [*Description*]),
   ..rows.pos().flatten(),
 )
@@ -36,9 +37,17 @@ Line widths use Typst lengths; labels accept Typst content.
 
 #params(
   ([id], [Required / str], [A unique, non-empty vertex ID.]),
-  ([role], ["interaction"], [interaction, incoming or outgoing. Sets the default marker and layout role, not arrow direction.]),
+  (
+    [role],
+    ["interaction"],
+    [interaction, incoming or outgoing. Sets the default marker and layout role, not arrow direction.],
+  ),
   ([at], [auto], [A fixed (x, y) coordinate, or auto. Both coordinates must be finite numbers.]),
-  ([marker], [By role / str], [none, dot, cross, circle or blob. Defaults to dot for interactions and none for external legs.]),
+  (
+    [marker],
+    [By role / str],
+    [none, dot, cross, circle or blob. Defaults to dot for interactions and none for external legs.],
+  ),
   ([size], [0.09 / positive number], [Circle radius, or the horizontal and vertical half-size of a cross.]),
   ([fill], [black], [Fill for dot and blob. A circle is always transparent.]),
   ([stroke], [0.9pt + black], [CeTZ stroke for circle, blob and cross. A dot has no outline.]),
@@ -62,14 +71,34 @@ Both forms below are accepted and may be mixed in an edge array.
 ```
 
 #params(
-  ([id], [Generated / str], [A unique, non-empty ID. Explicit IDs stabilize parallel-edge allocation and crossing order.]),
-  ([from / to], [Required / str], [Endpoint IDs. Equal IDs create a self-loop. Tuple options cannot override endpoints.]),
+  (
+    [id],
+    [Generated / str],
+    [A unique, non-empty ID. Explicit IDs stabilize parallel-edge allocation and crossing order.],
+  ),
+  (
+    [from / to],
+    [Required / str],
+    [Endpoint IDs. Equal IDs create a self-loop. Tuple options cannot override endpoints.],
+  ),
   ([particle], ["scalar" / str], [A preset name in registry. Names are drawing conventions, not physics validation.]),
   ([style], [(:) / dictionary], [Local overrides of the selected preset.]),
   ([arrow], [From style / str], [none, forward or backward relative to from → to. Overrides style.arrow.]),
-  ([bend], [auto], [A number from −1 to 1. Zero is straight; ±1 is a semicircle. Positive bends to the left of from → to.]),
-  ([controls], [none], [Two absolute control points for a cubic Bézier. Not for self-loops; cannot combine with explicit bend or route.]),
-  ([route], [none / dictionary], [side: above or below (default above); level: positive integer (default 1). Uses absolute canvas directions.]),
+  (
+    [bend],
+    [auto],
+    [A number from −1 to 1. Zero is straight; ±1 is a semicircle. Positive bends to the left of from → to.],
+  ),
+  (
+    [controls],
+    [none],
+    [Two absolute control points for a cubic Bézier. Not for self-loops; cannot combine with explicit bend or route.],
+  ),
+  (
+    [route],
+    [none / dictionary],
+    [side: above or below (default above); level: positive integer (default 1). Uses absolute canvas directions.],
+  ),
   ([loop-size], [0.65 / positive number], [Self-loop half-axis in its facing direction. Self-loops only.]),
   ([loop-aspect], [1 / positive number], [Transverse half-axis divided by the facing half-axis. Self-loops only.]),
   ([loop-angle], [auto / angle], [Self-loop direction: 0deg right, 90deg up.]),
@@ -92,12 +121,23 @@ vertices produce an error rather than being silently rerouted.
   ([arrow], ["none" / str], [none, forward or backward.]),
   ([paint], [black], [Color of the propagator and its arrows.]),
   ([thickness], [0.9pt / positive length], [Line width of the propagator and its arrows.]),
-  ([amplitude], [0.085 / positive number], [Wave or coil amplitude; half-spacing for double. The gluon preset uses 0.168.]),
+  (
+    [amplitude],
+    [0.085 / positive number],
+    [Wave or coil amplitude; half-spacing for double. The gluon preset uses 0.168.],
+  ),
   ([wavelength], [0.42 / positive number], [Target wave or coil pitch, adjusted to fit the path.]),
-  ([gluon-aspect], [1.1 / non-negative number], [Longitudinal coil excursion relative to amplitude. Applies to coil only.]),
+  (
+    [gluon-aspect],
+    [1.1 / non-negative number],
+    [Longitudinal coil excursion relative to amplitude. Applies to coil only.],
+  ),
 )
 
-#table(columns: (1fr, 1fr, 2fr), inset: 7pt, stroke: 0.4pt + luma(80%),
+#table(
+  columns: (1fr, 1fr, 2fr),
+  inset: 7pt,
+  stroke: 0.4pt + luma(80%),
   table.header([*Preset*], [*Line*], [*Arrow*]),
   [scalar], [dashed], [none],
   [fermion], [solid], [forward],
@@ -133,18 +173,36 @@ momentum: (
 ```
 
 #params(
-  ([label], [none / content], [Momentum label. An empty dictionary draws an unlabeled arrow; momentum: none disables the annotation.]),
+  (
+    [label],
+    [none / content],
+    [Momentum label. An empty dictionary draws an unlabeled arrow; momentum: none disables the annotation.],
+  ),
   ([direction], ["forward" / str], [forward or backward relative to from → to, independent of the propagator arrow.]),
   ([side], ["left" / str], [left or right relative to from → to. Reversing direction does not change the side.]),
   ([at], [0.5 / number], [Midpoint of the arrow interval, in normalized arc length of the complete centerline.]),
-  ([span], [0.3 / positive number], [Fraction of the path covered by the arrow. Both at − span/2 and at + span/2 must lie between 0 and 1.]),
-  ([offset], [0.25 / positive number], [Distance from the centerline to the momentum arrow in canvas units. The label moves with the arrow.]),
-  ([label-offset], [0.20 / non-negative number], [Additional outward displacement of the label from the momentum arrow, in canvas units. Must be finite; zero places the label on the arrow path.]),
+  (
+    [span],
+    [0.3 / positive number],
+    [Fraction of the path covered by the arrow. Both at − span/2 and at + span/2 must lie between 0 and 1.],
+  ),
+  (
+    [offset],
+    [0.25 / positive number],
+    [Distance from the centerline to the momentum arrow in canvas units. The label moves with the arrow.],
+  ),
+  (
+    [label-offset],
+    [0.20 / number or auto],
+    [A finite non-negative distance in canvas units. Zero centers the label on the arrow. Use auto to measure the label and clear its own arrow.],
+  ),
 )
 
 Use momentum.label-offset to move only the label, leaving the arrow unchanged.
 The label is placed at at, outward on the side selected by momentum.side.
-For example, label-offset: 0.35 gives more clearance than the default 0.20.
+For example, #raw("label-offset: auto") measures math labels on the canvas.
+It accounts for the arrowhead and keeps at least 0.20 units of offset.
+Check neighboring propagators separately, especially on small or transformed canvases.
 The edge's label-offset affects only the propagator label.
 
 The fermion-flow arrow sits at the midpoint of the trimmed visible path.
@@ -155,11 +213,36 @@ Both arrow types use the propagator color and line width.
 == Layout and crossings
 
 #params(
-  ([main-lines], [() / array], [Under layout: arrays of vertex IDs. Each line runs left to right; lines run top to bottom. Each requires at least two adjacent connected vertices. No repeated or shared vertices.]),
-  ([incoming-order], [() / array], [Under layout: top-to-bottom incoming order. If non-empty, list every incoming vertex exactly once.]),
-  ([outgoing-order], [() / array], [Under layout: top-to-bottom outgoing order. If non-empty, list every outgoing vertex exactly once.]),
-  ([external-gap], [2.4 / positive number], [Under layout: vertical spacing of automatically placed external legs. Fixed and main-line legs stay in place; spacing between fixed anchors may differ.]),
-  ([crossing-gap], [0 / non-negative number], [Drawing option on feynman, draw-diagram and render. Gap half-length along the wave. Zero disables gaps. Only arrowless wave/wave crossings are handled.]),
+  (
+    [infer],
+    [true / boolean],
+    [Under layout, detect open fermion lines and regular ladders in unconstrained graphs. Set to false for the basic layout.],
+  ),
+  (
+    [main-lines],
+    [() / array],
+    [Under layout: arrays of vertex IDs. Each line runs left to right; lines run top to bottom. Each requires at least two adjacent connected vertices. No repeated or shared vertices.],
+  ),
+  (
+    [incoming-order],
+    [() / array],
+    [Under layout: top-to-bottom incoming order. If non-empty, list every incoming vertex exactly once.],
+  ),
+  (
+    [outgoing-order],
+    [() / array],
+    [Under layout: top-to-bottom outgoing order. If non-empty, list every outgoing vertex exactly once.],
+  ),
+  (
+    [external-gap],
+    [2.4 / positive number],
+    [Under layout: vertical spacing of automatically placed external legs. Fixed and main-line legs stay in place; spacing between fixed anchors may differ.],
+  ),
+  (
+    [crossing-gap],
+    [0 / non-negative number],
+    [Drawing option on feynman, draw-diagram and render. Gap half-length along the wave. Zero disables gaps. Only arrowless wave/wave crossings are handled.],
+  ),
 )
 
 On a main line, an incoming vertex may appear only first, and an outgoing vertex
@@ -185,5 +268,5 @@ Label positions and momentum intervals refer to the complete centerline.
 
 Unknown fields, duplicate IDs, invalid values and unsatisfiable constraints are
 rejected. Layout and collision checks use finite rules and sampling.
-There is no automatic label or momentum avoidance, nor validation of charge,
+There is no global collision solver for labels or validation of charge,
 momentum conservation or amplitudes.

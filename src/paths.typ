@@ -12,8 +12,14 @@
 }
 #let frame(table, s) = {
   let target = calc.min(1, calc.max(0, s))*table.length
-  let j = table.lengths.position(n => n > target)
-  if j == none { j = table.points.len()-1 }
+  // Upper bound, clamped to the last segment. Equality selects the
+  // following segment exactly as in position(n => n > target).
+  let lo = 1
+  let j = table.lengths.len()-1
+  while lo < j {
+    let mid = calc.floor((lo+j)/2)
+    if table.lengths.at(mid) <= target { lo = mid+1 } else { j = mid }
+  }
   let i = j - 1
   let a = table.points.at(i)
   let b = table.points.at(j)

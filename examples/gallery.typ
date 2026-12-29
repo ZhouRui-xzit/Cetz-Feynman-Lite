@@ -1,4 +1,4 @@
-#import "@preview/cetz:0.5.2"
+#import "@preview/cetz:0.5.3"
 #import "../lib.typ": diagram-data, render, styles, register-style
 #set page(width: 190mm, height: auto, margin: 12mm)
 #set text(size: 10pt)

@@ -1,5 +1,5 @@
 // typst compile examples/ew-decays.typ output/ew-decays.pdf --root .
-#import "@preview/cetz:0.5.2"
+#import "@preview/cetz:0.5.3"
 #import "../lib.typ": feynman
 #import "data/ew-cases.typ": cases, vertices
 #set page(width: 210mm, height: auto, margin: 12mm)

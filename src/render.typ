@@ -1,13 +1,11 @@
-#import "@preview/cetz:0.5.2"
-#import "paths.typ": offset-point, add, mul
-#import "annotations.typ": momentum-data, arrow-data
+#import "@preview/cetz:0.5.3"
+#import "paths.typ": offset-point, add
+#import "annotations.typ": momentum-data, arrow-data, head-points, auto-label-position
 #import "strokes.typ": stroke-points
 #import "crossings.typ": crossing-parts
 #let arrowhead(tip, direction, stroke) = {
   import cetz.draw: line
-  let normal = (-direction.at(1), direction.at(0))
-  let back = add(tip, mul(direction, -0.13))
-  line(add(back, mul(normal, 0.06)), tip, add(back, mul(normal, -0.06)), stroke: stroke)
+  line(..head-points(tip, direction), stroke: stroke)
 }
 /// Draw an existing diagram-data result as CeTZ drawing elements.
 /// -> array
@@ -51,7 +49,11 @@
       let stroke = (paint: route.style.paint, thickness: 0.7pt)
       line(..m.points, stroke: stroke)
       arrowhead(m.tip, m.direction, stroke)
-      if m.label != none { content(m.label-position, m.label) }
+      if m.label != none {
+        if route.momentum.label-offset == auto {
+          get-ctx(ctx => content(auto-label-position(route, m, calc.abs(ctx.length)), m.label))
+        } else { content(m.label-position, m.label) }
+      }
     }
   }
 }

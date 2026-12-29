@@ -1,6 +1,6 @@
 // typst compile examples/bhabha.typ output/bhabha.pdf --root .
 // typst compile examples/bhabha.typ output/bhabha-{p}.png --format png --ppi 140 --root .
-#import "@preview/cetz:0.5.2"
+#import "@preview/cetz:0.5.3"
 #import "../lib.typ": feynman
 #set page(width: 170mm, height: auto, margin: 12mm)
 #set text(size: 11pt)

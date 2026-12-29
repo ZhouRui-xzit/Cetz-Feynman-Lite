@@ -1,14 +1,15 @@
-#import "@preview/cetz:0.5.2"
+#import "@preview/cetz:0.5.3"
 #import "../../lib.typ": feynman
 
 #cetz.canvas(length: 10mm, {
   feynman(
     ("i", "v", (particle: "photon")),
     ("v", "o", (particle: "fermion",
-      momentum: (label: $p_1$, side: "left"))),
+      momentum: (label: $p_1$,
+        label-offset: auto, side: "left"))),
     ("v", "j", (particle: "fermion",
       arrow: "backward",
-      momentum: (label: $p_2$,
+      momentum: (label: $p_2$, label-offset: auto,
         direction: "forward",
         side: "right", span: 0.4))),
     vertices: (

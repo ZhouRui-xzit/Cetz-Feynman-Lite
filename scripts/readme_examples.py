@@ -19,3 +19,10 @@ with tempfile.TemporaryDirectory(dir=root / "output", prefix="readme-") as scrat
         subprocess.run(["typst", "compile", str(local), str(dest / (name + ".svg")),
                         "--root", str(root), "--format", "svg"], check=True)
         print("PASS README example:", name)
+
+# Both previews use exactly the same topology from the multiloop gallery.
+for name, infer in (("ladder-basic", "false"), ("ladder-inferred", "true")):
+    subprocess.run(["typst", "compile", "--root", str(root), "--input", "case=G6",
+                    "--input", f"infer={infer}", str(root / "examples/multiloop-auto.typ"),
+                    str(dest / f"{name}.svg")], check=True)
+    print("PASS README comparison:", name)

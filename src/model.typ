@@ -68,7 +68,7 @@
       assert(("left", "right").contains(m.side), message: "invalid momentum side")
       assert(number(m.at) and number(m.span) and m.span > 0 and m.at - m.span/2 >= 0 and m.at + m.span/2 <= 1, message: "invalid momentum interval")
       assert(number(m.offset) and m.offset > 0, message: "invalid momentum offset")
-      assert(number(m.label-offset) and m.label-offset >= 0, message: "invalid momentum label offset")
+      assert(m.label-offset == auto or (number(m.label-offset) and m.label-offset >= 0), message: "invalid momentum label offset")
       result.momentum = m
     }
     result

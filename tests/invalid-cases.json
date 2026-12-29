@@ -1,0 +1,202 @@
+[
+  {
+    "name": "negative momentum label offset",
+    "code": "diagram-data(vertices:vs,edges:((\"a\",\"b\",(momentum:(label-offset:-0.1))),))",
+    "expected": "invalid momentum label offset"
+  },
+  {
+    "name": "length momentum label offset",
+    "code": "diagram-data(vertices:vs,edges:((\"a\",\"b\",(momentum:(label-offset:1pt))),))",
+    "expected": "invalid momentum label offset"
+  },
+  {
+    "name": "infinite momentum label offset",
+    "code": "diagram-data(vertices:vs,edges:((\"a\",\"b\",(momentum:(label-offset:calc.inf))),))",
+    "expected": "invalid momentum label offset"
+  },
+  {
+    "name": "invalid external gap",
+    "code": "diagram-data(layout:(external-gap:0))",
+    "expected": "external-gap must be finite and positive"
+  },
+  {
+    "name": "invalid inference flag",
+    "code": "diagram-data(layout:(infer:1))",
+    "expected": "layout infer must be a boolean"
+  },
+  {
+    "name": "unknown layout key",
+    "code": "diagram-data(layout:(typo:true))",
+    "expected": "unknown layout option"
+  },
+  {
+    "name": "unknown main vertex",
+    "code": "diagram-data(vertices:vs,layout:(main-lines:((\"a\",\"missing\"),)))",
+    "expected": "unknown main-line vertex"
+  },
+  {
+    "name": "duplicate main vertex",
+    "code": "diagram-data(vertices:vs,edges:((\"a\",\"b\"),),layout:(main-lines:((\"a\",\"b\",\"a\"),)))",
+    "expected": "main-lines cannot repeat"
+  },
+  {
+    "name": "disconnected main vertices",
+    "code": "diagram-data(vertices:vs,layout:(main-lines:((\"a\",\"b\"),)))",
+    "expected": "not connected"
+  },
+  {
+    "name": "invalid external order",
+    "code": "diagram-data((\"i\",\"a\"),incoming:(\"i\",),layout:(incoming-order:(\"a\",)))",
+    "expected": "incoming-order must list"
+  },
+  {
+    "name": "fixed main alignment",
+    "code": "diagram-data(vertices:((id:\"a\",at:(0,0)),(id:\"b\",at:(2,1))),edges:((\"a\",\"b\"),),layout:(main-lines:((\"a\",\"b\"),)))",
+    "expected": "conflicting main-line alignment"
+  },
+  {
+    "name": "fixed main order",
+    "code": "diagram-data(vertices:vs,edges:((\"a\",\"b\"),),layout:(main-lines:((\"b\",\"a\"),)))",
+    "expected": "fixed positions violate order"
+  },
+  {
+    "name": "external main order conflict",
+    "code": "diagram-data((\"i\",\"a\"),(\"a\",\"o\"),(\"j\",\"b\"),(\"b\",\"k\"),incoming:(\"i\",\"j\"),outgoing:(\"o\",\"k\"),layout:(main-lines:((\"i\",\"a\",\"o\"),(\"j\",\"b\",\"k\")),incoming-order:(\"j\",\"i\")))",
+    "expected": "fixed positions violate order"
+  },
+  {
+    "name": "invalid route side",
+    "code": "diagram-data(vertices:vs,edges:((\"a\",\"b\",(route:(side:\"left\"))),))",
+    "expected": "invalid route side"
+  },
+  {
+    "name": "invalid route level",
+    "code": "diagram-data(vertices:vs,edges:((\"a\",\"b\",(route:(level:0))),))",
+    "expected": "positive integer"
+  },
+  {
+    "name": "route bend conflict",
+    "code": "diagram-data(vertices:vs,edges:((\"a\",\"b\",(bend:0.2,route:(:))),))",
+    "expected": "route requires"
+  },
+  {
+    "name": "route controls conflict",
+    "code": "diagram-data(vertices:vs,edges:((\"a\",\"b\",(controls:((1,1),(2,1)),route:(:))),))",
+    "expected": "route requires"
+  },
+  {
+    "name": "route loop conflict",
+    "code": "diagram-data(vertices:vs,edges:((\"a\",\"a\",(route:(:))),))",
+    "expected": "route requires"
+  },
+  {
+    "name": "invalid crossing gap",
+    "code": "render(diagram-data(vertices: vs, edges: ((\"a\",\"b\"),)),crossing-gap:-1)",
+    "expected": "invalid crossing-gap"
+  },
+  {
+    "name": "explicit edge through vertex",
+    "code": "diagram-data(vertices: ((id:\"a\",at:(0,0)),(id:\"b\",at:(2,0)),(id:\"c\",at:(4,0))),edges:((\"a\",\"c\",(bend:0)),))",
+    "expected": "passes through non-endpoint vertex b"
+  },
+  {
+    "name": "explicit cubic through vertex",
+    "code": "diagram-data(vertices: ((id:\"a\",at:(0,0)),(id:\"b\",at:(2,0)),(id:\"c\",at:(4,0))),edges:((\"a\",\"c\",(controls:((1,0),(3,0)))),))",
+    "expected": "passes through non-endpoint vertex b"
+  },
+  {
+    "name": "explicit loop through vertex",
+    "code": "diagram-data(vertices: ((id:\"a\",at:(0,0)),(id:\"b\",at:(0,1.3))),edges:((\"a\",\"a\",(loop-angle:90deg)),))",
+    "expected": "passes through non-endpoint vertex b"
+  },
+  {
+    "name": "blocked automatic edge",
+    "code": "diagram-data(vertices: ((id:\"a\",at:(0,0)),(id:\"b\",at:(2,0),size:10),(id:\"c\",at:(4,0))),edges:((\"a\",\"c\"),))",
+    "expected": "passes through non-endpoint vertex b"
+  },
+  {
+    "name": "duplicate vertex",
+    "code": "diagram-data(vertices: ((id:\"a\"),(id:\"a\")))",
+    "expected": "duplicate vertex ID"
+  },
+  {
+    "name": "duplicate edge",
+    "code": "diagram-data(vertices: vs, edges: ((id:\"e\",from:\"a\",to:\"b\"),(id:\"e\",from:\"a\",to:\"b\")))",
+    "expected": "duplicate edge ID"
+  },
+  {
+    "name": "unknown endpoint",
+    "code": "diagram-data(vertices: vs, edges: ((\"a\",\"missing\"),))",
+    "expected": "unknown endpoint"
+  },
+  {
+    "name": "unknown particle",
+    "code": "diagram-data(vertices: vs, edges: ((\"a\",\"b\",(particle:\"missing\")),))",
+    "expected": "unknown particle style"
+  },
+  {
+    "name": "invalid line",
+    "code": "diagram-data(vertices: vs, edges: ((\"a\",\"b\",(style:(line:\"missing\"))),))",
+    "expected": "unknown line style"
+  },
+  {
+    "name": "invalid marker",
+    "code": "diagram-data(vertices: ((id:\"a\",marker:\"missing\"),))",
+    "expected": "unknown vertex marker"
+  },
+  {
+    "name": "invalid momentum",
+    "code": "diagram-data(vertices: vs, edges: ((\"a\",\"b\",(momentum:(at:0.95,span:0.3))),))",
+    "expected": "invalid momentum interval"
+  },
+  {
+    "name": "invalid direction",
+    "code": "diagram-data(vertices: vs, edges: ((\"a\",\"b\",(arrow:\"up\")),))",
+    "expected": "invalid arrow direction"
+  },
+  {
+    "name": "invalid side",
+    "code": "diagram-data(vertices: vs, edges: ((\"a\",\"b\",(momentum:(side:\"up\"))),))",
+    "expected": "invalid momentum side"
+  },
+  {
+    "name": "invalid wavelength",
+    "code": "diagram-data(vertices: vs, edges: ((\"a\",\"b\",(style:(wavelength:0))),))",
+    "expected": "invalid wavelength"
+  },
+  {
+    "name": "invalid bend",
+    "code": "diagram-data(vertices: vs, edges: ((\"a\",\"b\",(bend:2)),))",
+    "expected": "invalid bend"
+  },
+  {
+    "name": "invalid coordinate",
+    "code": "diagram-data(vertices: ((id:\"a\",at:(0,)),))",
+    "expected": "invalid vertex coordinate"
+  },
+  {
+    "name": "conflicting geometry",
+    "code": "diagram-data(vertices: vs, edges: ((\"a\",\"b\",(bend:0.5,controls:((1,1),(2,1)))),))",
+    "expected": "controls require"
+  },
+  {
+    "name": "loop-only parameter",
+    "code": "diagram-data(vertices: vs, edges: ((\"a\",\"b\",(loop-size:1)),))",
+    "expected": "loop parameters require"
+  },
+  {
+    "name": "duplicate preset",
+    "code": "register-style(styles,\"scalar\",(line:\"solid\"))",
+    "expected": "duplicate style name"
+  },
+  {
+    "name": "unknown option",
+    "code": "diagram-data(vertices: vs, edges: ((\"a\",\"b\",(typo:true)),))",
+    "expected": "unknown edge option"
+  },
+  {
+    "name": "overlapping boundaries",
+    "code": "diagram-data(vertices: ((id:\"a\",at:(0,0),size:0.6),(id:\"b\",at:(1,0),size:0.6)),edges:((\"a\",\"b\"),))",
+    "expected": "vertex boundaries overlap"
+  }
+]

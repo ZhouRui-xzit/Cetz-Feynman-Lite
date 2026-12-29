@@ -48,13 +48,31 @@
   }
   parts
 }
+// A block owns segments [start, stop), including both boundary points in
+// its bounds. Use the actual stroke, not a proxy based on the centerline.
+#let segment-blocks(points, size: 12) = {
+  range(0, points.len()-1, step: size).map(start => {
+    let stop = calc.min(start+size, points.len()-1)
+    let group = points.slice(start, stop+1)
+    let xs = group.map(p => p.first())
+    let ys = group.map(p => p.last())
+    (start: start, stop: stop, left: calc.min(..xs), right: calc.max(..xs),
+      bottom: calc.min(..ys), top: calc.max(..ys))
+  })
+}
+#let overlap(a, b) = a.left <= b.right and b.left <= a.right and a.bottom <= b.top and b.bottom <= a.top
 // An opt-in wave/wave treatment. The lexically larger stable edge ID stays
 // continuous. No paint/mask is emitted: the lower stroke has missing geometry.
 #let crossing-parts(result, sampled, gap: 0) = {
   assert((type(gap) == int or type(gap) == float) and gap >= 0 and gap < calc.inf, message: "invalid crossing-gap")
   let cuts = (:)
   let waves = if gap == 0 {()} else {result.routes.filter(r => r.style.line == "wave" and r.arrow == "none").sorted(key: r => r.id)}
+  let blocks = (:)
+  if waves.len() >= 2 {
+    for r in waves { blocks.insert(r.id, segment-blocks(sampled.at(r.id))) }
+  }
   for (index, lower) in waves.enumerate() {
+    if index == waves.len()-1 { break }
     let p = sampled.at(lower.id)
     let ls = lengths(p)
     let intervals = ()
@@ -62,14 +80,19 @@
       // Preserve vertex joins and parallel-edge endpoints; these are not bridges.
       if (lower.from, lower.to).any(id => (upper.from, upper.to).contains(id)) { continue }
       let q = sampled.at(upper.id)
-      for i in range(p.len()-1) {
-        for j in range(q.len()-1) {
-          let t = intersection(p.at(i), p.at(i+1), q.at(j), q.at(j+1))
-          if t != none {
-            let location = add(p.at(i), mul(sub(p.at(i+1), p.at(i)), t))
-            let near-vertex = result.vertices.any(v => distance(location, result.positions.at(v.id)) < v.size+gap)
-            let s = ls.at(i)+t*(ls.at(i+1)-ls.at(i))
-            if not near-vertex and s > gap and s + gap < ls.last() { intervals.push((s - gap, s + gap)) }
+      for left in blocks.at(lower.id) {
+        for right in blocks.at(upper.id) {
+          if not overlap(left, right) { continue }
+          for i in range(left.start, left.stop) {
+            for j in range(right.start, right.stop) {
+              let t = intersection(p.at(i), p.at(i+1), q.at(j), q.at(j+1))
+              if t != none {
+                let location = add(p.at(i), mul(sub(p.at(i+1), p.at(i)), t))
+                let near-vertex = result.vertices.any(v => distance(location, result.positions.at(v.id)) < v.size+gap)
+                let s = ls.at(i)+t*(ls.at(i+1)-ls.at(i))
+                if not near-vertex and s > gap and s + gap < ls.last() { intervals.push((s - gap, s + gap)) }
+              }
+            }
           }
         }
       }

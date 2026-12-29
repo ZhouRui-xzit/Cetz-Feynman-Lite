@@ -1,6 +1,6 @@
 // typst compile examples/gluons.typ output/gluons.pdf --root .
 // typst compile examples/gluons.typ output/gluons-{p}.png --format png --ppi 140 --root .
-#import "@preview/cetz:0.5.2"
+#import "@preview/cetz:0.5.3"
 #import "../lib.typ": feynman
 #import "data/gluon-cases.typ": cases
 #set page(width: 170mm, height: auto, margin: 12mm)
