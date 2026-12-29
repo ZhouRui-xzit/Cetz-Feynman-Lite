@@ -29,6 +29,11 @@ def main():
     package.mkdir(parents=True)
     for filename in ("typst.toml", "lib.typ", "LICENSE", "README.md", "CHANGELOG.md"):
         shutil.copy2(ROOT / filename, package / filename)
+    # Only documentation from the checkout's exclusion list is submitted.
+    manifest = package / "typst.toml"
+    manifest.write_text(re.sub(r"^exclude = .*", 'exclude = ["/docs/**"]',
+                               manifest.read_text(encoding="utf-8"), flags=re.M), encoding="utf-8")
+    assert tomllib.loads(manifest.read_text(encoding="utf-8"))["package"]["exclude"] == ["/docs/**"]
     shutil.copytree(ROOT / "src", package / "src")
     # Documentation is submitted for Universe links but excluded from downloads.
     (package / "docs").mkdir()
@@ -45,8 +50,8 @@ def main():
     manual_text = manual_text.replace(
         'Examples use a local checkout. Import paths are relative to #raw("docs/snippets/");\n'
         'when copying an example to the repository root, change #raw("../../lib.typ") to #raw("lib.typ").',
-        'Examples use the versioned package import. Before publication, install the local release\n'
-        'candidate under a Typst package path to use these examples.')
+        f'Examples import #raw("@preview/{NAME}:{VERSION}"). Copy the imports and the '
+        'canvas into your document to run an example.')
     manual.write_text(manual_text, encoding="utf-8")
     compile_typst(package / "docs/quickstart.typ", package / "docs/manual.pdf", package, build / "packages")
     readme_path = package / "README.md"
@@ -63,6 +68,7 @@ def main():
     consumer.mkdir()
     readme = (package / "README.md").read_text(encoding="utf-8")
     for i, block in enumerate(re.findall(r"```typst\n(.*?)```", readme, re.S)):
+        assert f'"@preview/{NAME}:{VERSION}"' in block, f"Stale package import in README example {i + 1}"
         source = consumer / f"readme-{i}.typ"
         source.write_text(block, encoding="utf-8")
         compile_typst(source, source.with_suffix(".pdf"), consumer, build / "runtime")

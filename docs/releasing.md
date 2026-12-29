@@ -14,10 +14,11 @@ It compiles the manual, rewrites its example imports to the versioned package,
 then verifies README and tutorial examples against an isolated runtime-only copy.
 Each build has a unique directory and SHA-256 inventory.
 
-Before a public submission, check name availability and naming acceptance, verify
-third-party attribution, commit the reviewed release and create a version tag.
+Before a public submission, check the package name and version against
+`typst/packages`, verify third-party attribution, commit the reviewed release
+and create a version tag.
 Copy only the generated package directory into
-`typst/packages/packages/preview/cetz-feynman-lite/0.1.0` in your fork, then open a PR.
+`typst/packages/packages/preview/cetz-feynman-lite/<version>` in your fork, then open a PR.
 Do not copy the local build's runtime or consumer directories.
 
 The builder does not fork repositories, commit, push or open a PR.

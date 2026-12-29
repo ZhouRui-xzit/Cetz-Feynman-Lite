@@ -15,7 +15,9 @@ with tempfile.TemporaryDirectory(dir=root / "output", prefix="readme-") as scrat
     for name, source in zip(names, blocks):
         (dest / (name + ".typ")).write_text(source, encoding="utf-8")
         local = Path(scratch) / (name + ".typ")
-        local.write_text(source.replace('"@preview/cetz-feynman-lite:0.1.0"', '"../../lib.typ"'), encoding="utf-8")
+        local_source, count = re.subn(r'"@preview/cetz-feynman-lite:\d+\.\d+\.\d+"', '"../../lib.typ"', source)
+        assert count == 1, f"Missing or duplicate package import in {name}"
+        local.write_text(local_source, encoding="utf-8")
         subprocess.run(["typst", "compile", str(local), str(dest / (name + ".svg")),
                         "--root", str(root), "--format", "svg"], check=True)
         print("PASS README example:", name)

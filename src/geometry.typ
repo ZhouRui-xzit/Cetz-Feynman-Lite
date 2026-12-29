@@ -49,5 +49,3 @@
     (p.at(0) - dir.at(1)*offset, p.at(1) + dir.at(0)*offset)
   })
 }
-
-

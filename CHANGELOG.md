@@ -1,20 +1,15 @@
 # Changelog
 
-## 0.1.0 — Unreleased
+## 0.2.0
 
 ### Added
 
-- Draw diagrams in a CeTZ canvas with inferred or explicit vertices, custom
-  markers, labels, style registration and independent momentum arrows.
-- Choose scalar, fermion, photon, gluon, ghost and double propagators.
-  Layout supports main lines, parallel edges, self-loops and local gaps at
-  arrowless photon crossings.
 - Automatically recognize open fermion lines and regular two- and four-leg
   ladders. Nested exchanges follow the order of their endpoints. Explicit
   coordinates, paths and layout constraints take precedence.
-- Set `momentum.label-offset` independently of the arrow position. The new
-  `auto` option measures the label and clears the shaft and arrowhead at the
-  current scale. The numeric default remains 0.20 canvas units.
+- Set `momentum.label-offset` to `auto` to measure the label and clear the
+  arrow shaft and head at the current scale. The numeric default remains
+  0.20 canvas units.
 
 ### Changed
 
@@ -46,3 +41,13 @@
   unmarked edges form a spanning tree in each diagram.
 - Add a Python test runner alongside PowerShell. Both use the same 40
   invalid-input cases and compile 11 test documents and 17 examples.
+
+## 0.1.0 — 2026-09-16
+
+- Draw diagrams in a CeTZ canvas with inferred or explicit vertices, custom
+  markers, labels, style registration and independent momentum arrows.
+- Choose scalar, fermion, photon, gluon, ghost and double propagators.
+  Layout supports main lines, parallel edges, self-loops and local gaps at
+  arrowless photon crossings.
+- Adjust momentum label spacing independently of the arrow position.
+- Include an English A4 user guide and API reference generated with tidy.

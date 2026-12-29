@@ -3,20 +3,18 @@
 Draw Feynman diagrams with customizable propagators, vertices and momentum arrows
 inside a CeTZ canvas.
 
-**Release candidate 0.1.0.**
-Requires Typst 0.15.0 or newer and CeTZ 0.5.3. The library itself needs no Python.
+Requires Typst 0.15.0 or newer and CeTZ 0.5.3.
 
 ## Quick start
 
 ![Electron self-energy](docs/readme-examples/self-energy.svg)
 
-The versioned import below works after installing the local release candidate,
-or after publication. From a source checkout, replace it with `"lib.typ"`
-when the document is at the repository root.
+When working from a source checkout, replace the package import below with
+`#import "lib.typ": feynman` in documents at the repository root.
 
 ```typst
 #import "@preview/cetz:0.5.3"
-#import "@preview/cetz-feynman-lite:0.1.0": feynman
+#import "@preview/cetz-feynman-lite:0.2.0": feynman
 #set page(width: auto, height: auto, margin: 8mm)
 
 #cetz.canvas(length: 10mm, {
@@ -67,7 +65,7 @@ Curly propagators with two independently routed internal edges.
 
 ```typst
 #import "@preview/cetz:0.5.3"
-#import "@preview/cetz-feynman-lite:0.1.0": feynman
+#import "@preview/cetz-feynman-lite:0.2.0": feynman
 #set page(width: auto, height: auto, margin: 8mm)
 
 #cetz.canvas(length: 10mm, {
@@ -92,7 +90,7 @@ Set a marker, fill and label without specifying vertex coordinates.
 
 ```typst
 #import "@preview/cetz:0.5.3"
-#import "@preview/cetz-feynman-lite:0.1.0": feynman
+#import "@preview/cetz-feynman-lite:0.2.0": feynman
 #set page(width: auto, height: auto, margin: 8mm)
 
 #cetz.canvas(length: 12mm, {
@@ -120,7 +118,7 @@ Incoming particles are on the left, outgoing particles on the right. The interna
 
 ```typst
 #import "@preview/cetz:0.5.3"
-#import "@preview/cetz-feynman-lite:0.1.0": feynman
+#import "@preview/cetz-feynman-lite:0.2.0": feynman
 #set page(width: auto, height: auto, margin: 8mm)
 
 #cetz.canvas(length: 10mm, {
@@ -162,7 +160,7 @@ The internal electron carries momentum `p₁ − k₂`. A small `crossing-gap` d
 
 ```typst
 #import "@preview/cetz:0.5.3"
-#import "@preview/cetz-feynman-lite:0.1.0": feynman
+#import "@preview/cetz-feynman-lite:0.2.0": feynman
 #set page(width: auto, height: auto, margin: 8mm)
 
 #cetz.canvas(length: 10mm, {
@@ -241,7 +239,7 @@ generate all diagrams of a theory, or validate physical conservation laws.
 
 ## Multiloop tests
 
-The source checkout includes 18 diagrams spanning two to four loops. The
+The [source repository](https://github.com/ZhouRui-xzit/Cetz-Feynman-Lite) includes 18 diagrams spanning two to four loops. The
 comparison uses the same edges and external roles in both modes, with all
 manual layout hints removed.
 

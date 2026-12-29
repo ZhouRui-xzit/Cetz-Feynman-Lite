@@ -27,7 +27,7 @@
 #v(1fr)
 #text(size: 12pt)[Rotor]
 
-Development edition · September 2026
+Version #toml("../typst.toml").package.version
 
 Examples verified with Typst 0.15.1 and CeTZ 0.5.3.
 The API reference is generated with tidy 0.4.3.
